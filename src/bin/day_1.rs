@@ -24,4 +24,12 @@ fn main() {
         .fold(1, |a, b| a * b.0);
 
     dbg!(top_three);
+
+    let bottom_three = v.iter().rev().take(3)
+        .inspect(|item| {
+            dbg!(item);
+        })
+        .fold(1, |a, b| a * b.0);
+
+    dbg!(bottom_three);
 }
