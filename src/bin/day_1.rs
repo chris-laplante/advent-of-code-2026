@@ -25,7 +25,10 @@ fn main() {
 
     dbg!(top_three);
 
-    let bottom_three = v.iter().rev().take(3)
+    let bottom_three = v
+        .iter()
+        .rev()
+        .take(3)
         .inspect(|item| {
             dbg!(item);
         })
