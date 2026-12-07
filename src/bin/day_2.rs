@@ -1,6 +1,13 @@
 fn main() {
-    let program = include_str!("../../resources/day_2/input.txt").chars();
-    //let program = "obbvb".chars();
+    let program = include_str!("../../resources/day_2/input.txt");
+    //let program = "obbvb";
+
+    let total_distance = calculate_distance(program);
+    eprintln!("total distance: {total_distance}");
+}
+
+fn calculate_distance<P: AsRef<str>>(program: P) -> usize {
+    let program = program.as_ref().chars();
     let mut total_distance = 0;
 
     let mut waypoints = "roygbv".chars().cycle().enumerate().peekable();
@@ -25,5 +32,5 @@ fn main() {
         total_distance += p;
     }
 
-    eprintln!("total distance: {total_distance}");
+    total_distance
 }
