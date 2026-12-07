@@ -17,9 +17,7 @@ fn main() {
             .position(|(pos, c)| c == next && pos != current_pos)
             .unwrap();
 
-        for _ in 0..p {
-            waypoints.next().unwrap();
-        }
+        waypoints.nth(p - 1);
 
         dbg!(waypoints.peek().unwrap());
         dbg!(p);
