@@ -1,6 +1,6 @@
 fn main() {
-    //let program = include_str!("../../resources/day_2/input.txt").chars();
-    let program = "obbvb".chars();
+    let program = include_str!("../../resources/day_2/input.txt").chars();
+    //let program = "obbvb".chars();
     let mut total_distance = 0;
 
     let mut waypoints = "roygbv".chars().cycle().peekable();
