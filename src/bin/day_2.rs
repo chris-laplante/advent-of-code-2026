@@ -3,28 +3,21 @@ fn main() {
     //let program = "obbvb".chars();
     let mut total_distance = 0;
 
-    let mut waypoints = "roygbv".chars().cycle().peekable();
-
-    dbg!(waypoints.peek().unwrap());
+    let mut waypoints = "roygbv".chars().cycle().enumerate().peekable();
 
     for next in program {
         eprintln!();
         eprintln!("looking for {next}");
 
-        let mut p: usize = 0;
-
-        // If already on the target character, force advance otherwise we would get 0.
-        if waypoints.peek().unwrap() == &next {
-            // force advance
-            waypoints.next().unwrap();
-            p += 1;
-        }
-
         let mut waypoints_copy = waypoints.clone();
-        let pos = waypoints_copy.position(|c| c == next).unwrap();
-        p += pos;
 
-        for _ in 0..pos {
+        // Ensure we look for a character at a position beyond cursor
+        let current_pos = waypoints_copy.peek().unwrap().0;
+        let p = waypoints_copy
+            .position(|(pos, c)| c == next && pos != current_pos)
+            .unwrap();
+
+        for _ in 0..p {
             waypoints.next().unwrap();
         }
 
@@ -35,8 +28,4 @@ fn main() {
     }
 
     eprintln!("total distance: {total_distance}");
-
-    // for next_waypoint in program {
-    //     waypoints = Box::new(waypoints.skip_while(move |c| *c != next_waypoint));
-    // }
 }
