@@ -6,7 +6,7 @@ fn main() {
     let line_length = lines.first().unwrap().len();
 
     let chars: Vec<char> = lines.iter().flat_map(|line| line.chars()).collect();
-    let array = Array::from_shape_vec(IxDyn(&[lines.len(), line_length]), chars);
+    let array = Array::from_shape_vec(IxDyn(&[lines.len(), line_length]), chars).unwrap();
 
-    dbg!(array).unwrap();
+    dbg!(array);
 }
