@@ -1,7 +1,7 @@
 use ndarray::{Array, IxDyn};
 
 fn main() {
-    let input = include_str!("../../resources/day_3/example1.txt");
+    let input = include_str!("../../resources/day_3/input.txt");
     let lines: Vec<String> = input.lines().map(String::from).collect();
     let line_length = lines.first().unwrap().len();
 
