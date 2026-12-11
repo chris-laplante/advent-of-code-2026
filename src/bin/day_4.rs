@@ -1,27 +1,22 @@
-use std::str::FromStr;
-use sliding_windows::{IterExt, Storage};
-
 fn main() {
     let data = include_str!("../../resources/day_4/test.txt");
 
     for line in data.lines() {
-        accept(line, "rgb");
-        break;
+        let accepted = accept(line, "vr");
+        dbg!(accepted);
     }
 }
 
 fn accept<I: AsRef<str>, P: AsRef<str>>(input: I, program: P) -> bool {
     let input = input.as_ref();
+    assert!(input.len() > 0);
     let program = program.as_ref();
+    assert!(program.len() > 0);
 
-    let mut storage = Storage::new(input.len());
-
+    // cycle program
     let program_chars = program.chars().cycle();
-    for window in program_chars.sliding_windows(&mut storage) {
-        dbg!(window.iter().collect::<String>());
-    }
 
-    false
+    input.chars().zip(program_chars).all(|(a, b)| a == b || a == '?')
 }
 
 fn cost<P: AsRef<str>>(program: P) -> usize {
