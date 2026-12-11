@@ -4,4 +4,6 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+itertools = "0.15.0"
 ndarray = "0.17.2"
+sliding_windows = "3"
