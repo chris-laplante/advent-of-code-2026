@@ -9,9 +9,9 @@ fn main() {
 
 fn accept<I: AsRef<str>, P: AsRef<str>>(input: I, program: P) -> bool {
     let input = input.as_ref();
-    assert!(input.len() > 0);
+    assert!(!input.is_empty());
     let program = program.as_ref();
-    assert!(program.len() > 0);
+    assert!(!program.is_empty());
 
     // cycle program
     let program_chars = program.chars().cycle();
